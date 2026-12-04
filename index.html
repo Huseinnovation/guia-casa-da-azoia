@@ -71,6 +71,30 @@ b,strong,h1,h2,h3{font-weight:400}
 .chef .step output{min-width:28px;text-align:center;font-size:17px}
 .chef .warn{font-size:12.5px;color:var(--terra);margin:8px 2px 0;min-height:1em}
 .chef .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tours{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:2px 16px 6px}
+.tours::-webkit-scrollbar{display:none}
+.tcard{flex:0 0 78%;scroll-snap-align:start;border-radius:24px;overflow:hidden;position:relative;height:210px;background:#222 center/cover;color:#fff;text-align:left;padding:0}
+.tcard:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.72))}
+.tcard div{position:absolute;left:16px;right:16px;bottom:14px;z-index:1}
+.tcard b{display:block;font-size:19px;font-weight:400;letter-spacing:-.01em}
+.tcard span{font-size:13px;opacity:.9}
+.tcard em{position:absolute;top:12px;right:12px;z-index:1;font-style:normal;font-size:12.5px;background:rgba(255,255,255,.9);color:var(--ink);padding:5px 10px;border-radius:999px}
+.tlead{margin:-4px 2px 12px;color:var(--ink2);font-size:14px}
+.tourbox{margin:12px 0 4px}
+.tourbox ol{margin:6px 0 12px;padding-left:20px;font-size:14px;line-height:1.5}
+.tourbox ol li{margin:3px 0}
+.tourbox .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px;color:var(--ink2);margin-bottom:12px}
+.tourbox .two b{display:block;color:var(--ink);font-weight:500;margin-bottom:3px;font-size:13px}
+.tourbox table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:12px}
+.tourbox td{padding:7px 4px;border-bottom:1px solid var(--line)}.tourbox td:last-child{text-align:right;color:var(--verde);font-weight:500}
+.tourbk{background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
+.tourbk label{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin:8px 2px 6px}
+.tourbk input[type=date]{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.tourbk .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tourbk .step{display:flex;align-items:center;gap:10px}.tourbk .step button{width:36px;height:36px;border-radius:50%;background:#fff;border:1px solid var(--line);font-size:18px}
+.tourbk output{min-width:22px;text-align:center;font-size:16px}
+.tourbk .tot{text-align:right;font-size:13px;color:var(--ink2)}.tourbk .tot b{display:block;font-size:20px;color:var(--ink);font-weight:500}
+.tourbk .btn{margin-top:12px}
 .glass{background:var(--glass);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);border:1px solid rgba(255,255,255,.75);box-shadow:var(--shadow)}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 a{color:inherit;text-decoration:none}
@@ -266,6 +290,10 @@ h2{font-size:21px;letter-spacing:-.01em;margin:30px 2px 12px;font-weight:400}
       <div class="pill glass"><div class="k" data-t="westmost"></div><div class="v">1 km</div><div class="s">Cabo da Roca</div></div>
     </div>
 
+    <h2 data-t="tourH"></h2>
+    <p class="tlead" data-t="tourLead"></p>
+    <div class="tours" id="toursToday"></div>
+
     <h2 data-t="chefH"></h2>
     <div class="chef glass" id="chefToday"></div>
 
@@ -373,8 +401,8 @@ const SKY={
   dinner:'linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.5)),url(img/pergola.jpg)',
   night:'linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),url(img/vista-mar.jpg)'
 };
-const CRED={"adraga1": {"a": "Alexkom000", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:2025-08-17_Colares,_Praia_da_Adraga_3.jpg"}, "adraga2": {"a": "Contaminadas", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Praia_da_adraga_portugal.jpg"}, "adraga3": {"a": "Alexkom000", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:2025-08-17_Colares,_Praia_da_Adraga_4.jpg"}, "guincho1": {"a": "Alvesgaspar", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Guincho_June_2013-4.jpg"}, "guincho2": {"a": "Alvesgaspar", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Guincho_May_2012-4.jpg"}, "grande1": {"a": "Simon Burchell", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Praia_Grande_do_Rod%C3%ADzio_01.jpg"}, "grande2": {"a": "Morganaca", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Praia_Grande_Sintra.jpg"}, "grande3": {"a": "Simon Burchell", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Praia_Grande_do_Rod%C3%ADzio_02.jpg"}, "ursa1": {"a": "Erico Reis Junior", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Praia_da_Ursa_-_Parque_Natural_Sintra-Cascais.jpg"}, "ursa2": {"a": "LensaCibi", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Praia_da_Ursa_cliffs,_Sintra-Cascais_Natural_Park,_Portugal_-_May_2025.jpg"}, "ursa3": {"a": "LensaCibi", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Coastal_cliffs_of_Praia_da_Ursa_with_human_silhouettes,_Portugal_-_May_2025.jpg"}, "mon3": {"a": "DiogoBaptista", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Tapada_de_Monserrate_03.jpg"}, "roca1": {"a": "Jakub Hałun", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Cliffs_at_Cabo_da_Roca,_Portugal,_20250606_1530_0295.jpg"}, "roca2": {"a": "Ввласенко", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Cabo_da_Roca_-_Cape_Roca.JPG"}, "mon4": {"a": "DiogoBaptista", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Tapada_de_Monserrate_04.jpg"}, "mon6": {"a": "DiogoBaptista", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Tapada_de_Monserrate_06.jpg"}, "mon8": {"a": "DiogoBaptista", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Tapada_de_Monserrate_08.jpg"}, "mon10": {"a": "DiogoBaptista", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Tapada_de_Monserrate_10.jpg"}, "guinchoU1": {"a": "Marijan Sivric", "l": "Unsplash", "u": "https://unsplash.com/photos/wuzA0pOkOIM"}, "guinchoU2": {"a": "Manuel Inglez", "l": "Unsplash", "u": "https://unsplash.com/photos/M8eCY2GcleI"}, "grandeU1": {"a": "Leonor Oom", "l": "Unsplash", "u": "https://unsplash.com/photos/IFz_WxiZ36c"}, "adragaU1": {"a": "ISKRA Photography", "l": "Unsplash", "u": "https://unsplash.com/photos/YN1CyQJ88xc"}, "adragaU2": {"a": "Vlad D", "l": "Unsplash", "u": "https://unsplash.com/photos/a_zVfx6ZNUc"}};
-const IMGS={"chef": ["chef-meat", "chef-bfast1", "chef-scallop", "chef-dessert"], "guincho": ["guinchoJ1", "guinchoU2", "guinchoJ2", "guinchoU1", "guinchoJ3"], "adraga": ["adragaJ1", "adragaU2", "adragaJ2", "adragaU1"], "grande": ["grandeJ1", "grandeU1", "grande2"], "ursa": ["ursa1", "ursa2", "ursa3"], "mon-verde": ["mon-urso", "mon-quinta"], "mon-azul": ["mon-lago", "mon-quinta"], "mon-laranja": ["mon-deck", "mon-urso"], "coast": ["ursa3", "adraga1", "roca1"], "pr7": ["adraga1", "grande2"], "roca": ["roca2", "roca1"], "adragarest": ["adragaJ2"], "passadicos": ["pass1", "pass2", "pass3"]};
+const CRED={"tour-pena": {"a": "CEphoto, Uwe Aranas", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Sintra_Portugal_Pal%C3%A1cio_da_Pena-01.jpg"}, "tour-monsaraz": {"a": "Alvesgaspar", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Monsaraz_January_2020-1.jpg"}, "tour-tomar": {"a": "Ingo Mehling", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Convento_de_Cristo_-_Church_from_Garden.jpg"}, "tour-nazare": {"a": "Pinkygirl", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Vista_da_praia_da_Nazar%C3%A9.jpg"}, "tour-obidos": {"a": "Diego Delso", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Castillo_de_%C3%93bidos,_%C3%93bidos,_Portugal,_2021-09-09,_DD_33.jpg"}, "adraga1": {"a": "Alexkom000", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:2025-08-17_Colares,_Praia_da_Adraga_3.jpg"}, "adraga2": {"a": "Contaminadas", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Praia_da_adraga_portugal.jpg"}, "adraga3": {"a": "Alexkom000", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:2025-08-17_Colares,_Praia_da_Adraga_4.jpg"}, "guincho1": {"a": "Alvesgaspar", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Guincho_June_2013-4.jpg"}, "guincho2": {"a": "Alvesgaspar", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Guincho_May_2012-4.jpg"}, "grande1": {"a": "Simon Burchell", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Praia_Grande_do_Rod%C3%ADzio_01.jpg"}, "grande2": {"a": "Morganaca", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Praia_Grande_Sintra.jpg"}, "grande3": {"a": "Simon Burchell", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Praia_Grande_do_Rod%C3%ADzio_02.jpg"}, "ursa1": {"a": "Erico Reis Junior", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Praia_da_Ursa_-_Parque_Natural_Sintra-Cascais.jpg"}, "ursa2": {"a": "LensaCibi", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Praia_da_Ursa_cliffs,_Sintra-Cascais_Natural_Park,_Portugal_-_May_2025.jpg"}, "ursa3": {"a": "LensaCibi", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Coastal_cliffs_of_Praia_da_Ursa_with_human_silhouettes,_Portugal_-_May_2025.jpg"}, "mon3": {"a": "DiogoBaptista", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Tapada_de_Monserrate_03.jpg"}, "roca1": {"a": "Jakub Hałun", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Cliffs_at_Cabo_da_Roca,_Portugal,_20250606_1530_0295.jpg"}, "roca2": {"a": "Ввласенко", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Cabo_da_Roca_-_Cape_Roca.JPG"}, "mon4": {"a": "DiogoBaptista", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Tapada_de_Monserrate_04.jpg"}, "mon6": {"a": "DiogoBaptista", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Tapada_de_Monserrate_06.jpg"}, "mon8": {"a": "DiogoBaptista", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Tapada_de_Monserrate_08.jpg"}, "mon10": {"a": "DiogoBaptista", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Tapada_de_Monserrate_10.jpg"}, "guinchoU1": {"a": "Marijan Sivric", "l": "Unsplash", "u": "https://unsplash.com/photos/wuzA0pOkOIM"}, "guinchoU2": {"a": "Manuel Inglez", "l": "Unsplash", "u": "https://unsplash.com/photos/M8eCY2GcleI"}, "grandeU1": {"a": "Leonor Oom", "l": "Unsplash", "u": "https://unsplash.com/photos/IFz_WxiZ36c"}, "adragaU1": {"a": "ISKRA Photography", "l": "Unsplash", "u": "https://unsplash.com/photos/YN1CyQJ88xc"}, "adragaU2": {"a": "Vlad D", "l": "Unsplash", "u": "https://unsplash.com/photos/a_zVfx6ZNUc"}};
+const IMGS={"tour-sintra": ["tour-pena", "roca1", "mon-quinta"], "tour-evora": ["tour-monsaraz"], "tour-templar": ["tour-tomar", "tour-nazare", "tour-obidos"], "chef": ["chef-meat", "chef-bfast1", "chef-scallop", "chef-dessert"], "guincho": ["guinchoJ1", "guinchoU2", "guinchoJ2", "guinchoU1", "guinchoJ3"], "adraga": ["adragaJ1", "adragaU2", "adragaJ2", "adragaU1"], "grande": ["grandeJ1", "grandeU1", "grande2"], "ursa": ["ursa1", "ursa2", "ursa3"], "mon-verde": ["mon-urso", "mon-quinta"], "mon-azul": ["mon-lago", "mon-quinta"], "mon-laranja": ["mon-deck", "mon-urso"], "coast": ["ursa3", "adraga1", "roca1"], "pr7": ["adraga1", "grande2"], "roca": ["roca2", "roca1"], "adragarest": ["adragaJ2"], "passadicos": ["pass1", "pass2", "pass3"]};
 const LAT = 38.776, LON = -9.481;
 
 /* ---------- copy ---------- */
@@ -390,7 +418,7 @@ const T = {
     weekEyebrow:"Local rhythm", weekTitle:"Markets, fairs & bread", weekSub:"Tap a day to see the markets and fairs around the village.",
     savedEyebrow:"Your shortlist", savedTitle:"Saved for this trip", savedEmpty:"Tap the heart on anything in Explore and it lands here.",
     foot:"Made with love in Azóia · the westernmost village in mainland Europe",
-    all:"All", house:"The House", joana:"Joana's favourites", food:"Restaurants", coffee:"Coffee & brunch", wine:"Wine & beer", palace:"Palaces", n_any:"All", n_walk:"Walk from home", n_beach:"By the beach", n_family:"Families", n_town:"Cascais", n_sintra:"Sintra", beach:"Beaches", eat:"Shopping", local:"Local contacts", walk:"Walks", secret:"Secret spots",
+    all:"All", house:"The House", tour:"Private tours", tourH:"Day tours", tourLead:"With a driver-guide, picked up at the door. Book with us.", joana:"Joana's favourites", food:"Restaurants", coffee:"Coffee & brunch", wine:"Wine & beer", palace:"Palaces", n_any:"All", n_walk:"Walk from home", n_beach:"By the beach", n_family:"Families", n_town:"Cascais", n_sintra:"Sintra", beach:"Beaches", eat:"Shopping", local:"Local contacts", walk:"Walks", secret:"Secret spots",
     open:"Open in Maps", call:"Call", wa:"WhatsApp", askJoana:"Ask Joana for the contact", saved:"Saved", removed:"Removed",
     nothingToday:"Nothing on the village calendar today — a perfect day to wander.",
     market:"Market", bread:"The baker comes by", at:"at",
@@ -416,7 +444,7 @@ const T = {
     weekEyebrow:"Ritmo local", weekTitle:"Mercados, feiras e pão", weekSub:"Toca num dia para ver os mercados e feiras à volta da aldeia.",
     savedEyebrow:"A tua lista", savedTitle:"Guardado para esta estadia", savedEmpty:"Toca no coração de qualquer sítio em Explorar e ele aparece aqui.",
     foot:"Feito com amor na Azóia · a aldeia mais ocidental da Europa continental",
-    all:"Tudo", house:"A Casa", joana:"Favoritos da Joana", food:"Restaurantes", coffee:"Cafés e brunch", wine:"Vinho e cerveja", palace:"Palácios", n_any:"Todos", n_walk:"A pé de casa", n_beach:"Na praia", n_family:"Famílias", n_town:"Cascais", n_sintra:"Sintra", beach:"Praias", eat:"Compras", local:"Contactos locais", walk:"Caminhadas", secret:"Segredos",
+    all:"Tudo", house:"A Casa", joana:"Favoritos da Joana", tour:"Tours privados", tourH:"Tours de um dia", tourLead:"Com motorista-guia, recolha à porta de casa. Reserva connosco.", food:"Restaurantes", coffee:"Cafés e brunch", wine:"Vinho e cerveja", palace:"Palácios", n_any:"Todos", n_walk:"A pé de casa", n_beach:"Na praia", n_family:"Famílias", n_town:"Cascais", n_sintra:"Sintra", beach:"Praias", eat:"Compras", local:"Contactos locais", walk:"Caminhadas", secret:"Segredos",
     open:"Abrir no Maps", call:"Ligar", wa:"WhatsApp", askJoana:"Pede o contacto à Joana", saved:"Guardado", removed:"Removido",
     nothingToday:"Nada no calendário da aldeia hoje — dia perfeito para andar sem rumo.",
     market:"Mercado", bread:"A padeira passa", at:"às",
@@ -434,6 +462,25 @@ const T = {
 
 /* ---------- places ---------- */
 const PLACES = [
+  // ---------- Private tours (partner) ----------
+  { id:"tour-sintra", cat:"tour", color:"var(--verde)", tour:{prices:[[2,95],[4,75],[8,55]], hours:"8:30 – 17:00/17:30",
+      stops:{en:["Sintra historic centre & National Palace — with a travesseiro and queijada tasting (palace interior optional)","Quinta da Regaleira","Monserrate Palace","Praia Grande & Azenhas do Mar — optional lunch by the sea","Cabo da Roca","Pena Palace & Moorish Castle","Cascais"],
+             pt:["Centro histórico de Sintra e Palácio da Vila — com prova de travesseiro e queijada (visita ao interior opcional)","Quinta da Regaleira","Palácio de Monserrate","Praia Grande e Azenhas do Mar — almoço à beira-mar opcional","Cabo da Roca","Palácio da Pena e Castelo dos Mouros","Cascais"]}},
+    t:{en:"Sintra & Cascais",pt:"Sintra e Cascais"}, s:{en:"Palaces, the coast and Cascais in one relaxed day",pt:"Palácios, costa e Cascais num dia sem pressas"},
+    b:{en:"A private full day with a local driver-guide: Sintra's romantic palaces and gardens, the wild Atlantic coast and the elegant seaside town of Cascais. The pace and order are flexible.",pt:"Um dia inteiro privado com motorista-guia local: os palácios e jardins românticos de Sintra, a costa atlântica selvagem e a elegante vila de Cascais. O ritmo e a ordem são flexíveis."},
+    tips:[], meta:{en:["Full day","Private","Pick-up at the house"],pt:["Dia inteiro","Privado","Recolha em casa"]} },
+  { id:"tour-evora", cat:"tour", color:"var(--terra)", tour:{prices:[[2,150],[4,100],[8,75]], hours:"8:30 – 17:30",
+      stops:{en:["Chapel of Bones, Évora","Évora Cathedral","Roman Temple of Diana","Lunch with Alentejo food, then through olive groves and vineyards to Monsaraz — medieval hilltop village with a castle and views over Alqueva Lake","Return to the house"],
+             pt:["Capela dos Ossos, Évora","Sé de Évora","Templo Romano de Diana","Almoço alentejano e viagem entre olivais e vinhas até Monsaraz — aldeia medieval com castelo e vista para o Alqueva","Regresso a casa"]}},
+    t:{en:"Évora & Monsaraz",pt:"Évora e Monsaraz"}, s:{en:"Roman Évora and a medieval village in the Alentejo",pt:"A Évora romana e uma aldeia medieval no Alentejo"},
+    b:{en:"Escape to the Alentejo: Roman and medieval Évora, cork oak countryside and the hilltop village of Monsaraz overlooking Alqueva Lake. Your guide tells you about the region's cork, traditions and rural life on the way.",pt:"Uma escapadinha ao Alentejo: a Évora romana e medieval, montado de sobro e a aldeia de Monsaraz, no alto, a olhar o Alqueva. Pelo caminho o guia conta a história da cortiça, das tradições e da vida no campo."},
+    tips:[], meta:{en:["Full day","Private","Pick-up at the house"],pt:["Dia inteiro","Privado","Recolha em casa"]} },
+  { id:"tour-templar", cat:"tour", color:"var(--azul)", tour:{prices:[[2,150],[4,100],[8,75]], hours:"8:30 – 17:30/18:00",
+      stops:{en:["Convent of Christ, Tomar — UNESCO World Heritage, former Knights Templar headquarters","Lunch stop","Nazaré — fishing village and the world-famous giant waves","Óbidos — medieval walled town, with a ginjinha tasting","Return to the house"],
+             pt:["Convento de Cristo, Tomar — Património Mundial, antiga sede dos Templários","Paragem para almoço","Nazaré — vila piscatória e as ondas gigantes mais famosas do mundo","Óbidos — vila medieval amuralhada, com prova de ginjinha","Regresso a casa"]}},
+    t:{en:"Tomar, Nazaré & Óbidos",pt:"Tomar, Nazaré e Óbidos"}, s:{en:"The Knights Templar, the big waves and a walled town",pt:"Os Templários, as ondas gigantes e uma vila amuralhada"},
+    b:{en:"North of Lisbon, a day through Portugal's origins: the Templar Convent of Christ, the fishing culture and cliffs of Nazaré, and the charming medieval streets of Óbidos.",pt:"A norte de Lisboa, um dia pelas origens de Portugal: o Convento de Cristo dos Templários, a cultura piscatória e as falésias da Nazaré e as ruas medievais de Óbidos."},
+    tips:[], meta:{en:["Full day","Private","Pick-up at the house"],pt:["Dia inteiro","Privado","Recolha em casa"]} },
   // ---------- A Casa (house guide) ----------
   { id:"h-wifi", cat:"house", color:"var(--azul)",
     t:{en:"Wi-Fi",pt:"Wi-Fi"}, s:{en:"Two networks: ground floor and lower floor",pt:"Duas redes: rés-do-chão e piso de baixo"},
@@ -844,6 +891,7 @@ const IC = {
   wine:'<path d="M8 3h8l-1 6a3 3 0 0 1-6 0z"/><path d="M12 12v8M8.5 21h7"/>',
   coffee:'<path d="M4 8h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M12 3v2"/>',
   house:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
+  tour:'<path d="M3 13l2-5a2 2 0 0 1 1.9-1.3h10.2A2 2 0 0 1 19 8l2 5v4a1 1 0 0 1-1 1h-1"/><path d="M4 18H3v-5h18"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/>',
   joana:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
   food:'<path d="M4 3v8a3 3 0 0 0 6 0V3M7 3v18M17 3c-2 0-3 3-3 6s1 4 3 4v8"/>',
   all:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
@@ -1045,7 +1093,7 @@ function renderPicker(){
 }
 
 /* ---------- explore ---------- */
-const CATS=["all","joana","food","coffee","wine","palace","beach","eat","local","walk","secret"];
+const CATS=["all","joana","tour","food","coffee","wine","palace","beach","eat","local","walk","secret"];
 let near="any";
 function renderChips(){
   const el=document.getElementById("chips");
@@ -1062,6 +1110,7 @@ function nowMins(){const t=new Date().toLocaleTimeString("en-GB",{hour:"2-digit"
 const toM=x=>{const[h,m]=x.split(":").map(Number);return h*60+m};
 function extraHTML(p){
   const pt=L==="pt";
+  if(p.tour) return tourHTML(p);
   if(p.hours){const n=nowMins(),o=toM(p.hours.open),last=toM(p.hours.last),c=toM(p.hours.close);
     let st,cls; if(n<o){st=(pt?"Abre às ":"Opens at ")+p.hours.open;cls="soon"}else if(n<last){st=(pt?"Aberto agora · última entrada ":"Open now · last entry ")+p.hours.last;cls="open"}else if(n<c){st=(pt?"Já não entra ninguém hoje":"Last entry has passed");cls="closed"}else{st=(pt?"Fechado · abre amanhã às ":"Closed · opens tomorrow at ")+p.hours.open;cls="closed"}
     return `<div class="status ${cls}">${st}</div><div class="ptable"><table><thead><tr><th></th><th>${pt?"Adulto":"Adult"}</th><th>6–17</th><th>65+</th></tr></thead><tbody>${p.prices.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</tbody></table><div class="pnote">${p.hours.open}–${p.hours.close}${p.hours.inner?" · "+p.hours.inner:""} · ${p.family} · ${pt?"Menores de 6 grátis":"Under 6 free"}</div></div>`;}
@@ -1105,6 +1154,7 @@ function cardHTML(p){
     </div></div></article>`;
 }
 function bindCards(root){
+  bindTours(root);
   root.querySelectorAll("[data-toggle]").forEach(b=>b.onclick=e=>{
     if(e.target.closest("[data-fav]"))return;
     b.closest(".card").classList.toggle("open");
@@ -1152,6 +1202,45 @@ function renderWeek(){
     :`<div class="empty glass">${t("nothingToday")}</div>`;
 }
 
+
+
+/* ---------- private tours ---------- */
+function tourPrice(p,n){for(const [max,pr] of p.tour.prices){if(n<=max)return pr}return null}
+function tourHTML(p){
+  const pt=L==="pt",T=p.tour,min=new Date();min.setDate(min.getDate()+1);
+  const rows=T.prices.map(([max,pr],i)=>{const from=i?T.prices[i-1][0]+1:1;const lab=i===0?(pt?`até ${max} pessoas`:`up to ${max} people`):`${from}–${max} ${pt?"pessoas":"people"}`;return `<tr><td>${lab}</td><td>${pr} € ${pt?"por pessoa":"per person"}</td></tr>`}).join("");
+  return `<div class="tourbox">
+    <div class="two"><div><b>${pt?"Horário":"Time"}</b>${T.hours}<br>${pt?"Recolha e regresso à porta de casa":"Pick-up and drop-off at the house"}</div>
+    <div><b>${pt?"Inclui":"Included"}</b>${pt?"Tour privado, carro com ar condicionado, motorista-guia local, acesso prioritário às filas":"Private tour, air-conditioned car, local driver-guide, priority access to queues"}</div></div>
+    <b style="font-weight:500;font-size:14px">${pt?"O dia":"The day"}</b>
+    <ol>${T.stops[L].map(x=>`<li>${x}</li>`).join("")}</ol>
+    <table>${rows}</table>
+    <p style="font-size:12.5px;color:var(--ink2);margin:-4px 0 12px">${pt?"Não inclui bilhetes dos monumentos, comida nem bebidas.":"Monument tickets, food and drinks not included."}</p>
+    <div class="tourbk" data-tour="${p.id}">
+      <label>${pt?"Data":"Date"}</label><input type="date" min="${isoD(min)}" value="${isoD(min)}">
+      <div class="row" style="margin-top:6px"><div><label>${pt?"Pessoas":"People"}</label><div class="step"><button data-n="-1">−</button><output>2</output><button data-n="1">+</button></div></div><div class="tot"></div></div>
+      <a class="btn wa" target="_blank" rel="noopener">${pt?"Reservar por WhatsApp":"Book on WhatsApp"}</a>
+    </div></div>`;
+}
+function bindTours(root){
+  root.querySelectorAll(".tourbk").forEach(bk=>{
+    const p=PLACES.find(x=>x.id===bk.dataset.tour),pt=L==="pt";let n=2;
+    const out=bk.querySelector("output"),tot=bk.querySelector(".tot"),a=bk.querySelector("a"),d=bk.querySelector("input");
+    const upd=()=>{out.textContent=n;const pr=tourPrice(p,n);
+      tot.innerHTML=pr?`${pr} € × ${n}<b>${pr*n} €</b>`:`<b style="font-size:15px">${pt?"Preço sob consulta":"Price on request"}</b>`;
+      const dTxt=new Date(d.value+"T12:00").toLocaleDateString(pt?"pt-PT":"en-GB",{weekday:"long",day:"numeric",month:"long"});
+      const msg=pt?`Olá Joana! Gostávamos de reservar o tour privado "${p.t.pt}" para ${n} ${n===1?"pessoa":"pessoas"}, ${dTxt}. Está disponível?`
+                  :`Hi Joana! We'd like to book the private tour "${p.t.en}" for ${n} ${n===1?"person":"people"} on ${dTxt}. Is it available?`;
+      a.href=waUrl(CONFIG.hostWhatsApp,msg)};
+    bk.querySelectorAll("[data-n]").forEach(b=>b.onclick=e=>{e.preventDefault();n=Math.max(1,Math.min(20,n+ +b.dataset.n));upd()});
+    d.onchange=upd;upd();
+  });
+}
+function renderToursToday(){
+  const el=document.getElementById("toursToday");if(!el)return;const pt=L==="pt";
+  el.innerHTML=PLACES.filter(p=>p.cat==="tour").map(p=>`<button class="tcard" data-open="${p.id}" style="background-image:url(img/places/${IMGS[p.id][0]}.jpg)"><em>${pt?"desde":"from"} ${p.tour.prices[p.tour.prices.length-1][1]} €</em><div><b>${p.t[L]}</b><span>${p.s[L]}</span></div></button>`).join("");
+  el.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openCard(b.dataset.open));
+}
 
 /* ---------- chef at home (Tantôt) ---------- */
 const CHEF={phone:"351912695515",name:"Constança · Tantôt",imgs:["chef-meat","chef-bfast1","chef-scallop","chef-bfast2","chef-dessert"]};
@@ -1226,7 +1315,7 @@ document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>go(b.dataset.v));
 document.querySelectorAll("#lang button").forEach(b=>b.onclick=()=>{L=b.dataset.l;store.set("lang",L);renderAll()});
 window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(["today","explore","week","house","saved"].includes(h))go(h)});
 
-function renderAll(){renderCopy();renderToday();renderChips();renderGrid();renderWeek();renderSaved();renderHouse();renderChef("chefToday");renderChef("chefHouse");renderFavCount()}
+function renderAll(){renderCopy();renderToday();renderChips();renderGrid();renderWeek();renderSaved();renderHouse();renderChef("chefToday");renderToursToday();renderChef("chefHouse");renderFavCount()}
 renderAll();
 loadCond();
 const h0=location.hash.slice(1);if(["explore","week","house","saved"].includes(h0))go(h0);
