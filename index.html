@@ -209,6 +209,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 .lv span{font-size:12.5px;color:var(--ink2);line-height:1.35;font-weight:300}
 .lv .ico{width:34px;height:34px;border-radius:11px}
 
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(56px + env(safe-area-inset-bottom));background:linear-gradient(to bottom,rgba(244,240,233,0),var(--cal) 55%);z-index:19;pointer-events:none}
 .tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));width:min(528px,calc(100% - 28px));border-radius:26px;display:grid;grid-template-columns:repeat(5,1fr);padding:7px;z-index:20;background:rgba(250,248,244,.92)!important;backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);box-shadow:0 10px 30px rgba(0,0,0,.14),0 0 0 1px rgba(20,20,20,.06)!important}
 .tab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;border-radius:19px;font-size:11px;color:var(--ink2);transition:all .2s;letter-spacing:.02em}
 .tab.on{color:var(--verde);background:rgba(0,90,77,.12);font-weight:500}
