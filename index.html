@@ -463,19 +463,19 @@ const T = {
 /* ---------- places ---------- */
 const PLACES = [
   // ---------- Private tours (partner) ----------
-  { id:"tour-sintra", cat:"tour", color:"var(--verde)", tour:{prices:[[2,95],[4,75],[8,55]], hours:"8:30 – 17:00/17:30",
+  { id:"tour-sintra", cat:"tour", color:"var(--verde)", tour:{prices:[[2,114],[4,90],[8,66]], hours:"8:30 – 17:00/17:30",
       stops:{en:["Sintra historic centre & National Palace — with a travesseiro and queijada tasting (palace interior optional)","Quinta da Regaleira","Monserrate Palace","Praia Grande & Azenhas do Mar — optional lunch by the sea","Cabo da Roca","Pena Palace & Moorish Castle","Cascais"],
              pt:["Centro histórico de Sintra e Palácio da Vila — com prova de travesseiro e queijada (visita ao interior opcional)","Quinta da Regaleira","Palácio de Monserrate","Praia Grande e Azenhas do Mar — almoço à beira-mar opcional","Cabo da Roca","Palácio da Pena e Castelo dos Mouros","Cascais"]}},
     t:{en:"Sintra & Cascais",pt:"Sintra e Cascais"}, s:{en:"Palaces, the coast and Cascais in one relaxed day",pt:"Palácios, costa e Cascais num dia sem pressas"},
     b:{en:"A private full day with a local driver-guide: Sintra's romantic palaces and gardens, the wild Atlantic coast and the elegant seaside town of Cascais. The pace and order are flexible.",pt:"Um dia inteiro privado com motorista-guia local: os palácios e jardins românticos de Sintra, a costa atlântica selvagem e a elegante vila de Cascais. O ritmo e a ordem são flexíveis."},
     tips:[], meta:{en:["Full day","Private","Pick-up at the house"],pt:["Dia inteiro","Privado","Recolha em casa"]} },
-  { id:"tour-evora", cat:"tour", color:"var(--terra)", tour:{prices:[[2,150],[4,100],[8,75]], hours:"8:30 – 17:30",
+  { id:"tour-evora", cat:"tour", color:"var(--terra)", tour:{prices:[[2,180],[4,120],[8,90]], hours:"8:30 – 17:30",
       stops:{en:["Chapel of Bones, Évora","Évora Cathedral","Roman Temple of Diana","Lunch with Alentejo food, then through olive groves and vineyards to Monsaraz — medieval hilltop village with a castle and views over Alqueva Lake","Return to the house"],
              pt:["Capela dos Ossos, Évora","Sé de Évora","Templo Romano de Diana","Almoço alentejano e viagem entre olivais e vinhas até Monsaraz — aldeia medieval com castelo e vista para o Alqueva","Regresso a casa"]}},
     t:{en:"Évora & Monsaraz",pt:"Évora e Monsaraz"}, s:{en:"Roman Évora and a medieval village in the Alentejo",pt:"A Évora romana e uma aldeia medieval no Alentejo"},
     b:{en:"Escape to the Alentejo: Roman and medieval Évora, cork oak countryside and the hilltop village of Monsaraz overlooking Alqueva Lake. Your guide tells you about the region's cork, traditions and rural life on the way.",pt:"Uma escapadinha ao Alentejo: a Évora romana e medieval, montado de sobro e a aldeia de Monsaraz, no alto, a olhar o Alqueva. Pelo caminho o guia conta a história da cortiça, das tradições e da vida no campo."},
     tips:[], meta:{en:["Full day","Private","Pick-up at the house"],pt:["Dia inteiro","Privado","Recolha em casa"]} },
-  { id:"tour-templar", cat:"tour", color:"var(--azul)", tour:{prices:[[2,150],[4,100],[8,75]], hours:"8:30 – 17:30/18:00",
+  { id:"tour-templar", cat:"tour", color:"var(--azul)", tour:{prices:[[2,180],[4,120],[8,90]], hours:"8:30 – 17:30/18:00",
       stops:{en:["Convent of Christ, Tomar — UNESCO World Heritage, former Knights Templar headquarters","Lunch stop","Nazaré — fishing village and the world-famous giant waves","Óbidos — medieval walled town, with a ginjinha tasting","Return to the house"],
              pt:["Convento de Cristo, Tomar — Património Mundial, antiga sede dos Templários","Paragem para almoço","Nazaré — vila piscatória e as ondas gigantes mais famosas do mundo","Óbidos — vila medieval amuralhada, com prova de ginjinha","Regresso a casa"]}},
     t:{en:"Tomar, Nazaré & Óbidos",pt:"Tomar, Nazaré e Óbidos"}, s:{en:"The Knights Templar, the big waves and a walled town",pt:"Os Templários, as ondas gigantes e uma vila amuralhada"},
@@ -1211,15 +1211,15 @@ function tourHTML(p){
   const rows=T.prices.map(([max,pr],i)=>{const from=i?T.prices[i-1][0]+1:1;const lab=i===0?(pt?`até ${max} pessoas`:`up to ${max} people`):`${from}–${max} ${pt?"pessoas":"people"}`;return `<tr><td>${lab}</td><td>${pr} € ${pt?"por pessoa":"per person"}</td></tr>`}).join("");
   return `<div class="tourbox">
     <div class="two"><div><b>${pt?"Horário":"Time"}</b>${T.hours}<br>${pt?"Recolha e regresso à porta de casa":"Pick-up and drop-off at the house"}</div>
-    <div><b>${pt?"Inclui":"Included"}</b>${pt?"Tour privado, carro com ar condicionado, motorista-guia local, acesso prioritário às filas":"Private tour, air-conditioned car, local driver-guide, priority access to queues"}</div></div>
+    <div><b>${pt?"Inclui":"Included"}</b>${pt?"Tour privado, carro com ar condicionado, motorista-guia local, acesso prioritário às filas e o nosso serviço de concierge":"Private tour, air-conditioned car, local driver-guide, priority access to queues and our concierge service"}</div></div>
     <b style="font-weight:500;font-size:14px">${pt?"O dia":"The day"}</b>
     <ol>${T.stops[L].map(x=>`<li>${x}</li>`).join("")}</ol>
     <table>${rows}</table>
-    <p style="font-size:12.5px;color:var(--ink2);margin:-4px 0 12px">${pt?"Não inclui bilhetes dos monumentos, comida nem bebidas.":"Monument tickets, food and drinks not included."}</p>
+    <p style="font-size:12.5px;color:var(--ink2);margin:-4px 0 12px">${pt?"Não inclui bilhetes dos monumentos, comida nem bebidas.":"Monument tickets, food and drinks not included."}<br>${pt?"Reserva tratada pela Casa da Azóia: confirmamos a disponibilidade, enviamos os dados de pagamento por WhatsApp e tratamos de qualquer alteração.":"Booked through Casa da Azóia: we confirm availability, send you the payment details on WhatsApp and handle any changes."}</p>
     <div class="tourbk" data-tour="${p.id}">
       <label>${pt?"Data":"Date"}</label><input type="date" min="${isoD(min)}" value="${isoD(min)}">
       <div class="row" style="margin-top:6px"><div><label>${pt?"Pessoas":"People"}</label><div class="step"><button data-n="-1">−</button><output>2</output><button data-n="1">+</button></div></div><div class="tot"></div></div>
-      <a class="btn wa" target="_blank" rel="noopener">${pt?"Reservar por WhatsApp":"Book on WhatsApp"}</a>
+      <a class="btn wa" target="_blank" rel="noopener">${pt?"Pedir reserva por WhatsApp":"Request booking on WhatsApp"}</a>
     </div></div>`;
 }
 function bindTours(root){
