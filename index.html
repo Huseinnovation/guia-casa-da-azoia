@@ -478,9 +478,9 @@ const PLACES = [
     t:{en:"Évora & Monsaraz",pt:"Évora e Monsaraz"}, s:{en:"Roman Évora and a medieval village in the Alentejo",pt:"A Évora romana e uma aldeia medieval no Alentejo"},
     b:{en:"Escape to the Alentejo: Roman and medieval Évora, cork oak countryside and the hilltop village of Monsaraz overlooking Alqueva Lake. Your guide tells you about the region's cork, traditions and rural life on the way.",pt:"Uma escapadinha ao Alentejo: a Évora romana e medieval, montado de sobro e a aldeia de Monsaraz, no alto, a olhar o Alqueva. Pelo caminho o guia conta a história da cortiça, das tradições e da vida no campo."},
     tips:[], meta:{en:["Full day","Private","Pick-up at the house"],pt:["Dia inteiro","Privado","Recolha em casa"]} },
-  { id:"tour-templar", cat:"tour", color:"var(--azul)", tour:{prices:[[2,180],[4,120],[8,90]], hours:"8:30 – 17:30/18:00",
-      stops:{en:["Convent of Christ, Tomar — UNESCO World Heritage, former Knights Templar headquarters","Lunch stop","Nazaré — fishing village and the world-famous giant waves","Óbidos — medieval walled town, with a ginjinha tasting","Return to the house"],
-             pt:["Convento de Cristo, Tomar — Património Mundial, antiga sede dos Templários","Paragem para almoço","Nazaré — vila piscatória e as ondas gigantes mais famosas do mundo","Óbidos — vila medieval amuralhada, com prova de ginjinha","Regresso a casa"]}},
+  { id:"tour-templar", cat:"tour", color:"var(--azul)", tour:{prices:[[2,180],[4,120],[8,90]], hours:"8:30 – 17:30",
+      stops:{en:["Convent of Christ, Tomar — UNESCO World Heritage, former Knights Templar headquarters","Nazaré — fishing village and the world-famous giant waves","Óbidos — medieval walled town, with a ginjinha tasting","Return to the house"],
+             pt:["Convento de Cristo, Tomar — Património Mundial, antiga sede dos Templários","Nazaré — vila piscatória e as ondas gigantes mais famosas do mundo","Óbidos — vila medieval amuralhada, com prova de ginjinha","Regresso a casa"]}},
     t:{en:"Tomar, Nazaré & Óbidos",pt:"Tomar, Nazaré e Óbidos"}, s:{en:"The Knights Templar, the big waves and a walled town",pt:"Os Templários, as ondas gigantes e uma vila amuralhada"},
     b:{en:"North of Lisbon, a day through Portugal's origins: the Templar Convent of Christ, the fishing culture and cliffs of Nazaré, and the charming medieval streets of Óbidos.",pt:"A norte de Lisboa, um dia pelas origens de Portugal: o Convento de Cristo dos Templários, a cultura piscatória e as falésias da Nazaré e as ruas medievais de Óbidos."},
     tips:[], meta:{en:["Full day","Private","Pick-up at the house"],pt:["Dia inteiro","Privado","Recolha em casa"]} },
@@ -1208,19 +1208,22 @@ function renderWeek(){
 
 
 /* ---------- private tours ---------- */
-function tourPrice(p,n){for(const [max,pr] of p.tour.prices){if(n<=max)return pr}return null}
+function tourTotal(p,n){const P=p.tour.prices,hi=P[0][1],lo=P[P.length-1][1],maxN=P[P.length-1][0];
+  if(n<2)return{total:2*hi,txt:L==="pt"?`mínimo 2 pessoas (${hi} € × 2)`:`minimum 2 people (€${hi} × 2)`};
+  if(n<=maxN){for(const [max,pr] of P)if(n<=max)return{total:pr*n,txt:`${pr} € × ${n}`}}
+  const ex=n-maxN;return{total:lo*maxN+hi*ex,txt:L==="pt"?`${maxN} × ${lo} € + ${ex} × ${hi} € (2.ª viatura)`:`${maxN} × €${lo} + ${ex} × €${hi} (2nd vehicle)`}}
 function tourHTML(p){
-  const pt=L==="pt",T=p.tour,min=new Date();min.setDate(min.getDate()+1);
-  const rows=T.prices.map(([max,pr],i)=>{const from=i?T.prices[i-1][0]+1:1;const lab=i===0?(pt?`até ${max} pessoas`:`up to ${max} people`):`${from}–${max} ${pt?"pessoas":"people"}`;return `<tr><td>${lab}</td><td>${pr} € ${pt?"por pessoa":"per person"}</td></tr>`}).join("");
+  const pt=L==="pt",T=p.tour,min=new Date(Date.now()+12*36e5);
+  const rows=T.prices.map(([max,pr],i)=>{const from=i?T.prices[i-1][0]+1:1;const lab=i===0?(pt?`${max} pessoas`:`${max} people`):`${from}–${max} ${pt?"pessoas":"people"}`;return `<tr><td>${lab}</td><td>${pr} € ${pt?"por pessoa":"per person"}</td></tr>`}).join("");
   return `<div class="tourbox">
     <div class="two"><div><b>${pt?"Horário":"Time"}</b>${T.hours}<br>${pt?"Recolha e regresso à porta de casa":"Pick-up and drop-off at the house"}</div>
     <div><b>${pt?"Inclui":"Included"}</b>${pt?"Tour privado, carro com ar condicionado, motorista-guia local, acesso prioritário às filas e o nosso serviço de concierge":"Private tour, air-conditioned car, local driver-guide, priority access to queues and our concierge service"}</div></div>
     <b style="font-weight:500;font-size:14px">${pt?"O dia":"The day"}</b>
     <ol>${T.stops[L].map(x=>`<li>${x}</li>`).join("")}</ol>
     <table>${rows}</table>
-    <p style="font-size:12.5px;color:var(--ink2);margin:-4px 0 12px">${pt?"Não inclui bilhetes dos monumentos, comida nem bebidas.":"Monument tickets, food and drinks not included."}<br>${pt?"Reserva tratada pela Casa da Azóia: confirmamos a disponibilidade, enviamos os dados de pagamento por WhatsApp e tratamos de qualquer alteração.":"Booked through Casa da Azóia: we confirm availability, send you the payment details on WhatsApp and handle any changes."}</p>
+    <p style="font-size:12.5px;color:var(--ink2);margin:-4px 0 12px">${pt?"Não inclui bilhetes dos monumentos, comida nem bebidas.":"Monument tickets, food and drinks not included."}<br>${pt?"Tour privado: mínimo 2 pessoas. Mais de 8 pessoas seguem em duas viaturas.":"Private tour: minimum 2 people. Groups over 8 travel in two vehicles."}<br>${pt?"Reserva com pelo menos 12 horas de antecedência. Cancelamento gratuito até 24 horas antes, com reembolso total.":"Book at least 12 hours ahead. Free cancellation up to 24 hours before, with a full refund."}<br>${pt?"Reserva tratada pela Casa da Azóia: confirmamos a disponibilidade, enviamos os dados de pagamento por WhatsApp e tratamos de qualquer alteração.":"Booked through Casa da Azóia: we confirm availability, send you the payment details on WhatsApp and handle any changes."}</p>
     <div class="tourbk" data-tour="${p.id}">
-      <label>${pt?"Data":"Date"}</label><input type="date" min="${isoD(min)}" value="${isoD(min)}">
+      <label>${pt?"Data":"Date"}</label><input type="date" min="${isoD(min)}" value="${isoD(new Date(Date.now()+864e5))}">
       <div class="row" style="margin-top:6px"><div><label>${pt?"Pessoas":"People"}</label><div class="step"><button data-n="-1">−</button><output>2</output><button data-n="1">+</button></div></div><div class="tot"></div></div>
       <a class="btn wa" target="_blank" rel="noopener">${pt?"Pedir reserva por WhatsApp":"Request booking on WhatsApp"}</a>
     </div></div>`;
@@ -1229,13 +1232,13 @@ function bindTours(root){
   root.querySelectorAll(".tourbk").forEach(bk=>{
     const p=PLACES.find(x=>x.id===bk.dataset.tour),pt=L==="pt";let n=2;
     const out=bk.querySelector("output"),tot=bk.querySelector(".tot"),a=bk.querySelector("a"),d=bk.querySelector("input");
-    const upd=()=>{out.textContent=n;const pr=tourPrice(p,n);
-      tot.innerHTML=pr?`${pr} € × ${n}<b>${pr*n} €</b>`:`<b style="font-size:15px">${pt?"Preço sob consulta":"Price on request"}</b>`;
+    const upd=()=>{out.textContent=n;const r=tourTotal(p,n);
+      tot.innerHTML=`${r.txt}<b>${r.total} €</b>`;
       const dTxt=new Date(d.value+"T12:00").toLocaleDateString(pt?"pt-PT":"en-GB",{weekday:"long",day:"numeric",month:"long"});
       const msg=pt?`Olá Joana! Gostávamos de reservar o tour privado "${p.t.pt}" para ${n} ${n===1?"pessoa":"pessoas"}, ${dTxt}. Está disponível?`
                   :`Hi Joana! We'd like to book the private tour "${p.t.en}" for ${n} ${n===1?"person":"people"} on ${dTxt}. Is it available?`;
       a.href=waUrl(CONFIG.hostWhatsApp,msg)};
-    bk.querySelectorAll("[data-n]").forEach(b=>b.onclick=e=>{e.preventDefault();n=Math.max(1,Math.min(20,n+ +b.dataset.n));upd()});
+    bk.querySelectorAll("[data-n]").forEach(b=>b.onclick=e=>{e.preventDefault();n=Math.max(1,Math.min(16,n+ +b.dataset.n));upd()});
     d.onchange=upd;upd();
   });
 }
