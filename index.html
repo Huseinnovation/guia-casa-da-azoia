@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Casa da Azóia — Local Guide</title>
+<meta name="claude:search" content="A mobile local guide for a holiday house on the Sintra coast, in English and Portuguese. Guests see today's tips, sunset and sea conditions, browse beaches, restaurants, walks and markets, and read house info such as Wi-Fi with connect, copy and share buttons. Warm sand and ocean colours, app-like tab bar.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -261,6 +262,24 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(56px +
 .dot.ok{background:rgba(0,90,77,.12);color:var(--verde)}.dot.warn{background:rgba(206,169,136,.3);color:#7a5a3c}.dot.bad{background:rgba(188,95,77,.12);color:var(--terra)}
 .foot{text-align:center;font-size:11px;color:var(--ink3);margin:30px 0 8px;letter-spacing:.06em;font-weight:300}
 .foot .sym{width:12px;height:20px;color:var(--areia);display:block;margin:0 auto 10px}
+.wifi{display:grid;gap:10px;margin:0 0 14px}
+.wnet{background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
+.wnet small{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.wnet b{display:block;font-size:17px;margin:3px 0 2px}
+.wnet span{font-size:13.5px;color:var(--ink2)}
+.wnet code{font:inherit;color:var(--ink);user-select:all;-webkit-user-select:all}
+.wacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.wsheet{position:fixed;inset:0;z-index:50;background:rgba(20,20,20,.4);display:none;align-items:flex-end;justify-content:center}
+.wsheet.on{display:flex}
+.wbox{background:var(--cal);color:var(--ink);width:min(560px,100%);border-radius:28px 28px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto}
+.wbox h3{font-size:22px;font-weight:400;margin:0 0 10px;letter-spacing:-.01em}
+.wbox ol{padding-left:20px;margin:8px 0 12px;font-size:15px;line-height:1.5}
+.wbox .ok{color:var(--verde);font-size:15px;margin:0 0 6px}
+.wbox .note{font-size:13.5px;color:var(--ink2);line-height:1.45;margin:0 0 14px}
+.wbox .qr{width:min(260px,70vw);margin:6px auto 12px;background:#fff;padding:10px;border-radius:18px}
+.wbox .qr svg{display:block;width:100%;height:auto}
+.wbox input{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);margin-bottom:12px}
+.wbox .acts{display:flex;gap:8px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -362,6 +381,7 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(56px +
   <button class="tab" data-v="saved" style="position:relative"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span data-t="tSaved"></span><em class="count" id="favCount" style="display:none;font-style:normal"></em></button>
 </nav>
 <div class="toast" id="toast"></div>
+<div class="wsheet" id="wsheet" role="dialog" aria-modal="true"></div>
 
 <div class="a2hs glass" id="a2hs" role="dialog" aria-live="polite"></div>
 <script>
@@ -488,7 +508,8 @@ const PLACES = [
   { id:"h-wifi", cat:"house", color:"var(--azul)",
     t:{en:"Wi-Fi",pt:"Wi-Fi"}, s:{en:"Two networks: ground floor and lower floor",pt:"Duas redes: rés-do-chão e piso de baixo"},
     b:{en:"Connect to the network of the floor you're on for the best signal.",pt:"Liga-te à rede do piso onde estás para teres melhor sinal."},
-    tips:[{en:"Ground floor — network: Casa da Azoia · password: CasaDaAzoia2026",pt:"Rés-do-chão — rede: Casa da Azoia · password: CasaDaAzoia2026"},{en:"Lower floor (-1) — network: C9DEE4 · password: 6N9a5sCsGPyYJnvg",pt:"Piso -1 — rede: C9DEE4 · password: 6N9a5sCsGPyYJnvg"}], meta:{en:["Internet"],pt:["Internet"]} },
+    wifi:[{floor:{en:"Ground floor",pt:"Rés-do-chão"},ssid:"Casa da Azoia",pass:"CasaDaAzoia2026"},{floor:{en:"Lower floor (-1)",pt:"Piso -1"},ssid:"C9DEE4",pass:"6N9a5sCsGPyYJnvg"}],
+    tips:[], meta:{en:["Internet"],pt:["Internet"]} },
   { id:"h-heat", cat:"house", color:"var(--terra)",
     t:{en:"Heating",pt:"Aquecimento"}, s:{en:"Underfloor heating, set by zone",pt:"Chão radiante, regulável por zona"},
     b:{en:"The house has underfloor heating. Each zone has its own control panel on the wall — set the temperature you like in each room.",pt:"A casa tem chão radiante. Cada zona tem o seu painel na parede — escolhe a temperatura que quiseres em cada divisão."},
@@ -670,6 +691,11 @@ const PLACES = [
     t:{en:"Bar do Fundo",pt:"Bar do Fundo"}, s:{en:"At the end of Praia Grande",pt:"No fundo da Praia Grande"},
     b:{en:"Beach bar-restaurant at the far end of Praia Grande — perfect after a long walk on the sand.",pt:"Bar-restaurante no extremo da Praia Grande — perfeito depois de um longo passeio na areia."},
     tips:[], meta:{en:["Beach","Sunset"],pt:["Praia","Pôr do sol"]} },
+  { id:"buzio", fav:true, cat:"food", near:"beach", url:"https://www.buzio.pt", color:"var(--ocean)", maps:"Restaurante Búzio Praia das Maçãs", phone:"351219292172",
+    t:{en:"Búzio",pt:"Búzio"}, s:{en:"Seafood facing the sea at Praia das Maçãs",pt:"Marisco em frente ao mar na Praia das Maçãs"},
+    b:{en:"A Praia das Maçãs institution for decades, right on the seafront. Fresh shellfish and grilled fish, with a terrace looking out to the Atlantic.",pt:"Uma instituição da Praia das Maçãs há décadas, mesmo à beira-mar. Marisco fresco e peixe grelhado, com esplanada virada para o Atlântico."},
+    tips:[{en:"Parking is limited in summer — book ahead and come a little early.",pt:"No verão o estacionamento é limitado — reserva e chega um pouco mais cedo."}],
+    meta:{en:["Seafood","Beach","Sea view"],pt:["Marisco","Praia","Vista mar"]} },
   { id:"mesteze", fav:true, cat:"food", near:["beach","town"], color:"var(--ocean)", maps:"Meste Zé Estrada do Guincho",
     t:{en:"Meste Zé",pt:"Meste Zé"},
     s:{en:"Joana's favourite seafood cataplana",pt:"A cataplana de marisco preferida da Joana"},
@@ -1150,14 +1176,14 @@ function cardHTML(p){
     </button>
     <div class="more">${IMGS[p.id]?`<div class="gallery">${IMGS[p.id].map(k=>`<figure><img loading="lazy" src="img/places/${k}.jpg" alt="${title}">${CRED[k]?`<figcaption><a href="${CRED[k].u}" target="_blank" rel="noopener">${CRED[k].a} · ${CRED[k].l}</a></figcaption>`:""}</figure>`).join("")}</div>`:""}<div class="inner">
       <div class="meta">${(p.meta?.[L]||[]).map(m=>`<span>${m}</span>`).join("")}</div>
-      ${extraHTML(p)}<p>${p.b[L]}</p>
+      ${extraHTML(p)}<p>${p.b[L]}</p>${p.wifi?wifiHTML(p):""}
       ${p.tips.length?`<ul class="tips">${p.tips.map(x=>`<li><i>›</i><span>${x[L]}</span></li>`).join("")}</ul>`:""}
       <div class="actions">${actions}</div>
       ${hasNum?`<div class="numtxt">+${cfg.phone}</div>`:""}${p.phone&&!hasNum?`<div class="numtxt">+${p.phone.replace(/^351/,"351 ")}</div>`:""}
     </div></div></article>`;
 }
 function bindCards(root){
-  bindTours(root);
+  bindTours(root);bindWifi(root);
   root.querySelectorAll("[data-toggle]").forEach(b=>b.onclick=e=>{
     if(e.target.closest("[data-fav]"))return;
     b.closest(".card").classList.toggle("open");
@@ -1206,6 +1232,50 @@ function renderWeek(){
 }
 
 
+
+/* ---------- wi-fi: connect, copy, share ---------- */
+const WIFI_QR={"Casa da Azoia":"1fc2bd07f,1040e8141,17508cf5d,17525125d,175a24f5d,105fb5141,1fd55557f,001060e00,17c7f847c,080002380,02692507e,033960fbe,0871248b4,1e8779b4c,0b4a0e996,0d9a97fdf,0ff85a492,15287f4ad,12c938422,131ccd38f,0bd851e34,100f6cbc6,11427913e,10bee0d3d,1277785f7,001ac7b13,1fc6b4b5e,1051a0d16,175aa49f8,175a79f85,17504690c,104d93e3c,1fdbca17a","C9DEE4":"1fcf527f,1043e841,1756165d,1753c35d,175e1e5d,1057e841,1fd5557f,00134400,17cb8d7c,169ff956,1ff6b5e8,153a62d3,08f29b3c,0d83f6b6,1b6cb4a4,06b06148,18561dab,18a6925a,1671e1f0,1510a111,14de79fc,00153114,1fc53d54,1056531a,175d21fb,175b761b,175efebe,104f001a,1fda3a98"};
+function qrSVG(hex){const r=hex.split(","),n=r.length,q=2,N=n+2*q;let d="";
+  r.forEach((h,y)=>{const bits=h.split("").map(c=>parseInt(c,16).toString(2).padStart(4,"0")).join("").slice(-n);
+    for(let x=0;x<n;x++)if(bits[x]==="1")d+=`M${x+q},${y+q}h1v1h-1z`;});
+  return `<svg viewBox="0 0 ${N} ${N}" shape-rendering="crispEdges" role="img" aria-label="QR Wi-Fi"><rect width="${N}" height="${N}" fill="#fff"/><path d="${d}" fill="#141414"/></svg>`;}
+async function copyTxt(s){try{await navigator.clipboard.writeText(s);return true}catch(e){}
+  try{const ta=document.createElement("textarea");ta.value=s;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;opacity:0;top:0;left:0";document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,s.length);const ok=document.execCommand("copy");ta.remove();return ok}catch(e){return false}}
+function wifiMsg(w){return L==="pt"?`Wi-Fi da Casa da Azóia (${w.floor.pt})\nRede: ${w.ssid}\nPassword: ${w.pass}`:`Casa da Azóia Wi-Fi (${w.floor.en})\nNetwork: ${w.ssid}\nPassword: ${w.pass}`}
+function wifiSheet(w,mode,copied){
+  const pt=L==="pt",el=document.getElementById("wsheet");
+  const pass=`<input readonly value="${w.pass}" aria-label="Password" onfocus="this.select()">`;
+  const close=`<button class="btn" data-w="x">${pt?"Fechar":"Close"}</button>`;
+  let h;
+  if(mode==="share"){
+    h=`<h3>${pt?"Partilhar":"Share"} · ${w.ssid}</h3><div class="qr">${qrSVG(WIFI_QR[w.ssid])}</div>
+    <p class="note">${pt?"Aponta a câmara de outro telemóvel para este código e toca no aviso que aparece: liga-se logo, sem escrever a password.":"Point another phone's camera at this code and tap the notice that pops up: it connects straight away, no typing."}</p>
+    <div class="acts"><a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(wifiMsg(w))}" target="_blank" rel="noopener">${pt?"Enviar por WhatsApp":"Send on WhatsApp"}</a><button class="btn" data-w="msg">${pt?"Copiar mensagem":"Copy message"}</button>${close}</div>`;
+  } else if(mode==="join"){
+    h=`<h3>${pt?"Ligar a":"Connect to"} ${w.ssid}</h3>
+    ${copied?`<p class="ok">✓ ${pt?"Password copiada.":"Password copied."}</p>`:pass}
+    <ol><li>${pt?"Abre as <b>Definições</b> do telemóvel e toca em <b>Wi-Fi</b>.":"Open your phone's <b>Settings</b> and tap <b>Wi-Fi</b>."}</li><li>${pt?`Escolhe a rede <b>${w.ssid}</b>.`:`Choose the network <b>${w.ssid}</b>.`}</li><li>${pt?"Cola a password (toque longo › Colar) e toca em Ligar.":"Paste the password (long-press › Paste) and tap Join."}</li></ol>
+    <p class="note">${pt?"Os telemóveis não deixam um site ligar-se sozinho ao Wi-Fi. Atalho: se alguém já estiver ligado, abre Partilhar no telemóvel dessa pessoa e aponta a tua câmara para o código.":"Phones don't let a website join Wi-Fi by itself. Shortcut: if someone is already connected, open Share on their phone and point your camera at the code."}</p>
+    <div class="acts"><button class="btn" data-w="qr">${pt?"Mostrar código QR":"Show QR code"}</button>${close}</div>`;
+  } else {
+    h=`<h3>Password · ${w.ssid}</h3><p class="note">${pt?"Não deu para copiar automaticamente. Toca na password e copia-a.":"Couldn't copy automatically. Tap the password and copy it."}</p>${pass}<div class="acts">${close}</div>`;
+  }
+  el.innerHTML=`<div class="wbox">${h}</div>`;el.classList.add("on");
+  el.onclick=e=>{if(e.target===el)el.classList.remove("on")};
+  el.querySelectorAll('[data-w="x"]').forEach(b=>b.onclick=()=>el.classList.remove("on"));
+  const m=el.querySelector('[data-w="msg"]');if(m)m.onclick=async()=>{const ok=await copyTxt(wifiMsg(w));toast(ok?(pt?"Mensagem copiada":"Message copied"):(pt?"Não deu para copiar":"Couldn't copy"))};
+  const q=el.querySelector('[data-w="qr"]');if(q)q.onclick=()=>wifiSheet(w,"share");
+}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("wsheet").classList.remove("on")});
+function wifiHTML(p){const pt=L==="pt";
+  return `<div class="wifi">${p.wifi.map((w,i)=>`<div class="wnet"><small>${w.floor[L]}</small><b>${w.ssid}</b><span>Password: <code>${w.pass}</code></span>
+    <div class="wacts"><button class="btn primary" data-wifi="join" data-i="${i}">${pt?"Ligar à rede":"Connect"}</button><button class="btn" data-wifi="copy" data-i="${i}">${pt?"Copiar password":"Copy password"}</button><button class="btn" data-wifi="share" data-i="${i}">${pt?"Partilhar":"Share"}</button></div></div>`).join("")}</div>`;}
+function bindWifi(root){root.querySelectorAll("[data-wifi]").forEach(b=>b.onclick=async()=>{
+  const w=PLACES.find(x=>x.id==="h-wifi").wifi[+b.dataset.i],a=b.dataset.wifi,pt=L==="pt";
+  if(a==="share")return wifiSheet(w,"share");
+  const ok=await copyTxt(w.pass);
+  if(a==="join")return wifiSheet(w,"join",ok);
+  if(ok)toast(pt?"Password copiada":"Password copied");else wifiSheet(w,"copy");});}
 
 /* ---------- private tours ---------- */
 function tourTotal(p,n){const P=p.tour.prices,hi=P[0][1],lo=P[P.length-1][1],maxN=P[P.length-1][0];
