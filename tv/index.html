@@ -16,28 +16,46 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--tinta);cursor:
 body{font-family:"The Future",-apple-system,"Segoe UI",Roboto,system-ui,sans-serif;color:var(--tinta);-webkit-font-smoothing:antialiased}
 b,h1,h2,h3{font-weight:400}
 /* 1920×1080 stage, scaled to whatever the TV browser reports */
-#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;display:grid;grid-template-columns:640px 1280px;background:var(--cal)}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;display:grid;grid-template-columns:640px 1280px;grid-template-rows:1080px;overflow:hidden;background:var(--cal)}
 /* ---------- left: always visible ---------- */
-#side{position:relative;padding:64px 60px 56px;display:flex;flex-direction:column;
+#side{position:relative;overflow:hidden;padding:48px 56px 40px;display:flex;flex-direction:column;
   background:radial-gradient(700px 500px at 0% 0%,rgba(59,121,211,.14),transparent 60%),radial-gradient(600px 500px at 100% 100%,rgba(206,169,136,.35),transparent 60%),var(--cal)}
-.logo{width:400px;height:auto;color:var(--verde);display:block}
-.greet{margin-top:40px;font-size:60px;line-height:1.02;letter-spacing:-.02em;color:var(--tinta)}
-.greet small{display:block;font-size:26px;letter-spacing:0;color:var(--ink3);margin-top:12px;font-weight:300}
-.clock{margin-top:30px;display:flex;align-items:baseline;gap:20px}
-.clock b{font-size:84px;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
-.clock span{font-size:26px;color:var(--ink2);line-height:1.3}
+.logo{width:340px;height:auto;color:var(--verde);display:block}
+.greet{margin-top:24px;font-size:46px;line-height:1.02;letter-spacing:-.02em;color:var(--tinta)}
+.greet small{display:block;font-size:22px;letter-spacing:0;color:var(--ink3);margin-top:12px;font-weight:300}
+.clock{margin-top:14px;display:flex;align-items:baseline;gap:20px}
+.clock b{font-size:62px;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.clock span{font-size:22px;color:var(--ink2);line-height:1.3}
 .facts{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .fact{background:rgba(255,255,255,.62);border-radius:22px;padding:18px 22px}
 .fact small{display:block;font-size:17px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
 .fact b{display:block;font-size:40px;margin-top:6px;letter-spacing:-.01em}
 .fact em{display:block;font-style:normal;font-size:19px;color:var(--ink2);margin-top:2px}
 .fact.wide{grid-column:1/-1}
-.guide{margin-top:auto;display:flex;gap:26px;align-items:center;background:var(--verde);color:var(--cal);border-radius:28px;padding:22px}
-.guide .qr{flex:none;width:160px;height:160px;background:#fff;border-radius:16px;padding:12px}
+.guide{margin-top:auto;padding:18px!important;display:flex;gap:26px;align-items:center;background:var(--verde);color:var(--cal);border-radius:28px;padding:22px}
+.guide .qr{flex:none;width:140px;height:140px;background:#fff;border-radius:16px;padding:12px}
 .guide .qr svg{width:100%;height:100%;display:block}
-.guide b{display:block;font-size:34px;line-height:1.12}
+.guide b{display:block;font-size:30px;line-height:1.12}
 .guide span{display:block;font-size:22px;opacity:.75;margin-top:8px}
 .guide i{display:block;font-style:normal;font-size:20px;margin-top:12px;color:var(--areia)}
+/* beach of the day */
+.beach{margin-top:22px;background:#fff;border-radius:26px;padding:18px 22px 6px}
+.beach .bh{display:block;font-size:17px;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);margin-bottom:6px}
+.bp{display:flex;gap:18px;align-items:flex-start;padding:12px 0;border-top:1px solid rgba(20,20,20,.07)}
+.bp:first-of-type{border-top:0}
+.bp i{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-size:26px;margin-top:4px}
+.bp small{display:block;font-size:16px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+.bp b{display:block;font-size:34px;line-height:1.1;margin-top:2px;letter-spacing:-.01em}
+.bp em{display:block;font-style:normal;font-size:18px;color:var(--ink2);line-height:1.3;margin-top:3px}
+.bp em.en{font-size:16px;color:var(--ink3);margin-top:1px}
+.bp .lvl{margin-left:auto;flex:none;font-size:17px;border-radius:999px;padding:5px 12px;color:#fff;background:var(--ink3);margin-top:24px}
+.lvl.ok{background:var(--verde)}.lvl.warn{background:var(--areia)}.lvl.bad{background:var(--terra)}
+.facts{grid-template-columns:1fr 1fr 1fr!important;gap:12px!important;margin-top:16px!important}
+.fact{padding:14px 16px!important;border-radius:18px!important}
+.fact small{font-size:14px!important}
+.fact b{font-size:32px!important;margin-top:4px!important}
+.fact em{font-size:16px!important}
+.tl{font-size:18px;line-height:1.35;margin-top:6px;white-space:nowrap}
 /* ---------- right: rotating slides ---------- */
 #show{position:relative;overflow:hidden;background:var(--tinta)}
 .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
@@ -161,10 +179,15 @@ body.explore,body.explore html{cursor:auto}
     <svg class="logo" aria-label="Casa da Azóia" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="275.11 431.02 1369.78 217.97" fill="currentColor"><path d="M 314.089844 648.984375 C 292.597656 648.984375 275.109375 631.5 275.109375 610.007812 L 275.109375 539.933594 C 275.109375 518.441406 292.597656 500.957031 314.089844 500.957031 C 335.582031 500.957031 353.066406 518.441406 353.066406 539.933594 L 340.804688 539.933594 C 340.804688 525.203125 328.820312 513.21875 314.089844 513.21875 C 299.359375 513.21875 287.375 525.203125 287.375 539.933594 L 287.375 610.007812 C 287.375 624.738281 299.359375 636.722656 314.089844 636.722656 C 328.820312 636.722656 340.804688 624.738281 340.804688 610.007812 L 353.066406 610.007812 C 353.066406 631.5 335.582031 648.984375 314.089844 648.984375 "/><path d="M 525.589844 648.984375 L 525.589844 636.722656 C 540.320312 636.722656 552.304688 624.738281 552.304688 610.007812 L 552.304688 539.933594 C 552.304688 518.441406 569.789062 500.957031 591.28125 500.957031 L 591.28125 513.21875 C 576.550781 513.21875 564.566406 525.203125 564.566406 539.933594 L 564.566406 610.007812 C 564.566406 631.5 547.082031 648.984375 525.589844 648.984375 "/><path d="M 402.996094 610.007812 L 439.328125 457.644531 L 475.65625 610.007812 Z M 488.265625 610.007812 L 445.585938 431.015625 L 433.070312 431.015625 L 390.390625 610.007812 L 374.964844 610.007812 L 374.964844 648.984375 L 387.226562 648.984375 L 387.226562 622.269531 L 491.429688 622.269531 L 491.429688 648.984375 L 503.691406 648.984375 L 503.691406 610.007812 Z M 488.265625 610.007812 "/><path d="M 628.949219 610.007812 L 665.277344 457.644531 L 701.609375 610.007812 Z M 714.21875 610.007812 L 671.535156 431.015625 L 659.023438 431.015625 L 616.34375 610.007812 L 600.917969 610.007812 L 600.917969 648.984375 L 613.179688 648.984375 L 613.179688 622.269531 L 717.378906 622.269531 L 717.378906 648.984375 L 729.640625 648.984375 L 729.640625 610.007812 Z M 714.21875 610.007812 "/><path d="M 945.121094 610.007812 L 981.449219 457.644531 L 1017.78125 610.007812 Z M 1030.386719 610.007812 L 987.707031 431.015625 L 975.195312 431.015625 L 932.511719 610.007812 L 917.089844 610.007812 L 917.089844 648.984375 L 929.351562 648.984375 L 929.351562 622.269531 L 1033.550781 622.269531 L 1033.550781 648.984375 L 1045.8125 648.984375 L 1045.8125 610.007812 Z M 1030.386719 610.007812 "/><path d="M 829.496094 636.722656 L 856.210938 636.722656 C 870.941406 636.722656 882.925781 624.738281 882.925781 610.007812 L 882.925781 539.933594 C 882.925781 525.203125 870.941406 513.21875 856.210938 513.21875 L 829.496094 513.21875 Z M 856.210938 648.984375 L 817.234375 648.984375 L 817.234375 500.957031 L 856.210938 500.957031 C 877.703125 500.957031 895.191406 518.441406 895.191406 539.933594 L 895.191406 610.007812 C 895.191406 631.5 877.703125 648.984375 856.210938 648.984375 "/><path d="M 1161.4375 610.007812 L 1197.765625 457.644531 L 1234.097656 610.007812 Z M 1246.703125 610.007812 L 1204.023438 431.015625 L 1191.511719 431.015625 L 1148.828125 610.007812 L 1133.40625 610.007812 L 1133.40625 648.984375 L 1145.667969 648.984375 L 1145.667969 622.269531 L 1249.867188 622.269531 L 1249.867188 648.984375 L 1262.128906 648.984375 L 1262.128906 610.007812 Z M 1246.703125 610.007812 "/><path d="M 1544.195312 610.007812 L 1580.527344 457.644531 L 1616.855469 610.007812 Z M 1629.464844 610.007812 L 1586.78125 431.015625 L 1574.269531 431.015625 L 1531.589844 610.007812 L 1516.164062 610.007812 L 1516.164062 648.984375 L 1528.425781 648.984375 L 1528.425781 622.269531 L 1632.625 622.269531 L 1632.625 648.984375 L 1644.890625 648.984375 L 1644.890625 610.007812 Z M 1629.464844 610.007812 "/><path d="M 1332.457031 648.984375 L 1284.027344 648.984375 L 1316.875 513.21875 L 1284.027344 513.21875 L 1284.027344 500.957031 L 1332.457031 500.957031 L 1299.609375 636.722656 L 1332.457031 636.722656 Z M 1332.457031 648.984375 "/><path d="M 1482.003906 500.957031 L 1445.835938 500.957031 L 1445.835938 513.21875 L 1482.003906 513.21875 L 1482.003906 648.984375 L 1494.265625 648.984375 L 1494.265625 500.957031 Z M 1482.003906 500.957031 "/><path d="M 1393.332031 513.21875 C 1378.601562 513.21875 1366.617188 525.203125 1366.617188 539.933594 L 1366.617188 610.007812 C 1366.617188 624.738281 1378.601562 636.722656 1393.332031 636.722656 C 1408.066406 636.722656 1420.050781 624.738281 1420.050781 610.007812 L 1420.050781 539.933594 C 1420.050781 525.203125 1408.066406 513.21875 1393.332031 513.21875 M 1393.332031 648.984375 C 1371.839844 648.984375 1354.355469 631.5 1354.355469 610.007812 L 1354.355469 539.933594 C 1354.355469 518.441406 1371.839844 500.953125 1393.332031 500.953125 C 1414.828125 500.953125 1432.3125 518.441406 1432.3125 539.933594 L 1432.3125 610.007812 C 1432.3125 631.5 1414.828125 648.984375 1393.332031 648.984375 "/><path d="M 1417.550781 488.691406 L 1369.117188 488.691406 L 1369.117188 476.429688 L 1417.550781 476.429688 Z M 1417.550781 488.691406 "/></svg>
     <h1 class="greet" id="greet">Bem-vindos<small>Welcome to Casa da Azóia</small></h1>
     <div class="clock"><b id="time">--:--</b><span id="date"></span></div>
+    <div class="beach">
+      <small class="bh" id="beachH">Praia de hoje · Today's beach</small>
+      <div class="bp"><i style="background:var(--azul)">☀</i><div><small>Para praia · Beach</small><b id="bBeach">–</b><em id="bBeachWhy"></em><em class="en" id="bBeachEn"></em></div></div>
+      <div class="bp"><i style="background:var(--verde)">≋</i><div><small>Para surfar · Surf</small><b id="bSurf">–</b><em id="bSurfWhy"></em><em class="en" id="bSurfEn"></em></div><span class="lvl" id="bSurfLvl"></span></div>
+    </div>
     <div class="facts">
       <div class="fact"><small>Pôr do sol</small><b id="sunset">--:--</b><em id="sunsetIn"></em></div>
-      <div class="fact"><small>Ondas · Waves</small><b id="wave">–</b><em id="wind"></em></div>
-      <div class="fact wide"><small>Marés hoje · Tides today</small><b id="tides" style="font-size:25px;white-space:nowrap">–</b></div>
+      <div class="fact"><small>Ondas · Vento</small><b id="wave">–</b><em id="wind"></em></div>
+      <div class="fact"><small>Marés · Tides</small><div id="tides" class="tl">–</div></div>
     </div>
     <div class="guide">
       <div class="qr"><svg viewBox="0 0 29 29" shape-rendering="crispEdges"><path d="M0,0h7v1h-7zM9,0h1v1h-1zM13,0h1v1h-1zM16,0h4v1h-4zM22,0h7v1h-7zM0,1h1v1h-1zM6,1h1v1h-1zM8,1h1v1h-1zM10,1h1v1h-1zM14,1h4v1h-4zM19,1h2v1h-2zM22,1h1v1h-1zM28,1h1v1h-1zM0,2h1v1h-1zM2,2h3v1h-3zM6,2h1v1h-1zM9,2h6v1h-6zM16,2h1v1h-1zM19,2h1v1h-1zM22,2h1v1h-1zM24,2h3v1h-3zM28,2h1v1h-1zM0,3h1v1h-1zM2,3h3v1h-3zM6,3h1v1h-1zM9,3h2v1h-2zM13,3h3v1h-3zM18,3h1v1h-1zM22,3h1v1h-1zM24,3h3v1h-3zM28,3h1v1h-1zM0,4h1v1h-1zM2,4h3v1h-3zM6,4h1v1h-1zM8,4h1v1h-1zM10,4h1v1h-1zM12,4h1v1h-1zM14,4h1v1h-1zM18,4h2v1h-2zM22,4h1v1h-1zM24,4h3v1h-3zM28,4h1v1h-1zM0,5h1v1h-1zM6,5h1v1h-1zM10,5h4v1h-4zM17,5h1v1h-1zM19,5h1v1h-1zM22,5h1v1h-1zM28,5h1v1h-1zM0,6h7v1h-7zM8,6h1v1h-1zM10,6h1v1h-1zM12,6h1v1h-1zM14,6h1v1h-1zM16,6h1v1h-1zM18,6h1v1h-1zM20,6h1v1h-1zM22,6h7v1h-7zM9,7h1v1h-1zM12,7h3v1h-3zM16,7h3v1h-3zM0,8h1v1h-1zM2,8h1v1h-1zM4,8h1v1h-1zM6,8h1v1h-1zM9,8h1v1h-1zM14,8h2v1h-2zM17,8h3v1h-3zM24,8h1v1h-1zM27,8h1v1h-1zM2,9h1v1h-1zM7,9h3v1h-3zM14,9h2v1h-2zM20,9h4v1h-4zM25,9h1v1h-1zM28,9h1v1h-1zM0,10h1v1h-1zM2,10h2v1h-2zM5,10h3v1h-3zM12,10h2v1h-2zM17,10h1v1h-1zM21,10h1v1h-1zM23,10h2v1h-2zM26,10h3v1h-3zM0,11h4v1h-4zM7,11h1v1h-1zM10,11h1v1h-1zM12,11h1v1h-1zM15,11h1v1h-1zM17,11h1v1h-1zM19,11h1v1h-1zM21,11h3v1h-3zM27,11h1v1h-1zM0,12h1v1h-1zM2,12h5v1h-5zM12,12h1v1h-1zM16,12h2v1h-2zM20,12h3v1h-3zM25,12h1v1h-1zM27,12h2v1h-2zM1,13h1v1h-1zM3,13h3v1h-3zM7,13h2v1h-2zM10,13h4v1h-4zM15,13h4v1h-4zM20,13h3v1h-3zM25,13h1v1h-1zM28,13h1v1h-1zM1,14h3v1h-3zM6,14h2v1h-2zM9,14h1v1h-1zM14,14h3v1h-3zM18,14h1v1h-1zM22,14h4v1h-4zM27,14h2v1h-2zM0,15h2v1h-2zM3,15h2v1h-2zM8,15h3v1h-3zM12,15h3v1h-3zM16,15h2v1h-2zM19,15h1v1h-1zM22,15h4v1h-4zM27,15h1v1h-1zM1,16h2v1h-2zM4,16h1v1h-1zM6,16h3v1h-3zM12,16h1v1h-1zM14,16h2v1h-2zM17,16h1v1h-1zM20,16h3v1h-3zM25,16h1v1h-1zM27,16h2v1h-2zM1,17h2v1h-2zM9,17h1v1h-1zM14,17h2v1h-2zM17,17h2v1h-2zM20,17h3v1h-3zM25,17h2v1h-2zM28,17h1v1h-1zM0,18h1v1h-1zM3,18h2v1h-2zM6,18h1v1h-1zM10,18h1v1h-1zM12,18h2v1h-2zM20,18h1v1h-1zM22,18h3v1h-3zM27,18h2v1h-2zM1,19h3v1h-3zM11,19h2v1h-2zM15,19h1v1h-1zM17,19h1v1h-1zM19,19h2v1h-2zM25,19h1v1h-1zM27,19h1v1h-1zM0,20h1v1h-1zM2,20h1v1h-1zM6,20h1v1h-1zM8,20h1v1h-1zM11,20h1v1h-1zM16,20h3v1h-3zM20,20h5v1h-5zM8,21h1v1h-1zM10,21h2v1h-2zM13,21h1v1h-1zM15,21h2v1h-2zM19,21h2v1h-2zM24,21h1v1h-1zM26,21h3v1h-3zM0,22h7v1h-7zM11,22h1v1h-1zM14,22h4v1h-4zM19,22h2v1h-2zM22,22h1v1h-1zM24,22h2v1h-2zM27,22h2v1h-2zM0,23h1v1h-1zM6,23h1v1h-1zM12,23h3v1h-3zM16,23h3v1h-3zM20,23h1v1h-1zM24,23h2v1h-2zM27,23h1v1h-1zM0,24h1v1h-1zM2,24h3v1h-3zM6,24h1v1h-1zM8,24h1v1h-1zM10,24h1v1h-1zM14,24h2v1h-2zM18,24h1v1h-1zM20,24h5v1h-5zM27,24h1v1h-1zM0,25h1v1h-1zM2,25h3v1h-3zM6,25h1v1h-1zM9,25h3v1h-3zM13,25h3v1h-3zM24,25h1v1h-1zM26,25h1v1h-1zM0,26h1v1h-1zM2,26h3v1h-3zM6,26h1v1h-1zM8,26h1v1h-1zM12,26h3v1h-3zM17,26h1v1h-1zM20,26h2v1h-2zM23,26h3v1h-3zM28,26h1v1h-1zM0,27h1v1h-1zM6,27h1v1h-1zM9,27h1v1h-1zM12,27h1v1h-1zM15,27h1v1h-1zM19,27h3v1h-3zM24,27h1v1h-1zM27,27h1v1h-1zM0,28h7v1h-7zM8,28h3v1h-3zM12,28h3v1h-3zM16,28h1v1h-1zM19,28h3v1h-3zM23,28h2v1h-2zM27,28h2v1h-2z" fill="#141414"/></svg></div>
@@ -273,7 +296,7 @@ function tick(){
   const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
   $("date").innerHTML=cap(now.toLocaleDateString("pt-PT",{weekday:"long",timeZone:"Europe/Lisbon"}))+"<br>"+now.toLocaleDateString("pt-PT",{day:"numeric",month:"long",timeZone:"Europe/Lisbon"});
   const g=h<5?["Boa noite","Good night"]:h<12?["Bom dia","Good morning"]:h<20?["Boa tarde","Good afternoon"]:["Boa noite","Good evening"];
-  $("greet").innerHTML=`Bem-vindos.<br>${g[0]}!<small>Welcome · ${g[1]}</small>`;
+  $("greet").innerHTML=`Bem-vindos!<small>${g[0]} · ${g[1]} · Welcome</small>`;
   const {set}=sunTimes(now),m=Math.round((set-now)/6e4);
   $("sunset").textContent=hm(set);
   $("sunsetIn").textContent=m>0?(m>=60?`daqui a ${Math.floor(m/60)}h ${m%60}min`:`daqui a ${m} min`):"já se pôs · already set";
@@ -286,8 +309,9 @@ async function sea(){
     const hh=d.getHours()*60+d.getMinutes(),mins=t=>{const[a,b]=t.split(":");return a*60+ +b};
     const slot=day.slots.reduce((a,b)=>Math.abs(mins(b.t)-hh)<Math.abs(mins(a.t)-hh)?b:a);
     $("wave").textContent=`${slot.wave.toFixed(1).replace(".",",")} m`;
-    $("wind").textContent=`Vento ${slot.wind} km/h ${slot.dir}`;
-    $("tides").innerHTML=day.tides.map(t=>`${t.type==="high"?"Cheia":"Vazia"} ${t.t}`).join("&nbsp; · &nbsp;");
+    $("wind").textContent=`${slot.wind} km/h ${slot.dir}`;
+    $("tides").innerHTML=day.tides.map(t=>`${t.type==="high"?"▲ Cheia":"▼ Vazia"} ${t.t}`).join("<br>");
+    if(window.beachOfDay)beachOfDay(j);
   }catch(e){}
 }
 /* ---------- fit the 1920×1080 stage to the screen ---------- */
@@ -453,6 +477,39 @@ addEventListener("keydown",e=>{
 });
 document.getElementById("show").addEventListener("click",openExplore);
 loadGuide().catch(()=>{});
+
+/* ---------- beach & surf of the day: same rules as the main guide ---------- */
+let SEA=null;
+async function seaLogic(){
+  if(SEA)return SEA;
+  const s=await (await fetch("../index.html")).text();
+  const cut=(a,b)=>{const i=s.indexOf(a);if(i<0)throw new Error(a);return s.slice(i,s.indexOf(b,i))};
+  SEA=new Function("let L='pt',COND=null;\n"+cut("const DIRS=","async function loadCond")+cut("function rankBeaches","function seaVerdict")+cut("const SURF_SPOTS=","function surfLabel")+"\nreturn {BEACH_NAME,rankBeaches,SURF_SPOTS,surfScore};")();
+  return SEA;
+}
+async function beachOfDay(j){
+  try{
+    const S=await seaLogic(),d=lis(),late=d.getHours()>=17;
+    const day0=new Date(d.getTime()+(late?864e5:0));
+    const key=`${day0.getFullYear()}-${String(day0.getMonth()+1).padStart(2,"0")}-${String(day0.getDate()).padStart(2,"0")}`;
+    const day=j.days.find(x=>x.date===key);if(!day)return;
+    $("beachH").textContent=late?"Praia de amanhã · Tomorrow's beach":"Praia de hoje · Today's beach";
+    const mid=day.slots.filter(x=>x.t>="09:00"&&x.t<="18:00"),pk=mid.length?mid:day.slots;
+    const c={wind:Math.round(pk.reduce((a,x)=>a+x.wind,0)/pk.length),wave:Math.max(...pk.map(x=>x.wave)),dir:(pk.find(x=>x.t==="12:00")||pk[0]).dir};
+    const best=S.BEACH_NAME[S.rankBeaches(c)[0].k],w=c.wave.toFixed(1).replace(".",",");
+    if(c.wave>=2.5){$("bBeach").textContent=best;$("bBeachWhy").textContent=`Mar grande (${w} m): para passear, não banhos`;$("bBeachEn").textContent="Big sea: for a walk, not a swim"}
+    else if(c.wave>=1.5){$("bBeach").textContent=best;$("bBeachWhy").textContent="Ondulação moderada: banhos com cuidado";$("bBeachEn").textContent="Moderate swell: swim carefully"}
+    else{$("bBeach").textContent=best;$("bBeachWhy").textContent=c.wind<15?"Mar calmo e pouco vento":`Mar calmo, a mais abrigada do vento ${c.dir}`;$("bBeachEn").textContent=c.wind<15?"Calm sea, little wind":`Calm sea, most sheltered from the ${c.dir} wind`}
+    let sb=null;pk.forEach(x=>Object.keys(S.SURF_SPOTS).forEach(k=>{const r=S.surfScore(k,x);if(!sb||r.score>sb.score)sb={...r,k,x}}));
+    const mx=Math.max(...day.slots.map(x=>x.wave));
+    const size=mx<0.6?["Mar flat, sem ondas","Flat, no waves"]:mx<1?["Ondas pequenas, ideal para aprender","Small waves, great for beginners"]:mx<2.5?["Bom tamanho para quem já surfa","Good size for intermediates"]:mx<3.5?["Ondas grandes, só experientes","Big waves, experienced only"]:["Mar muito grande, só experts","Very big sea, experts only"];
+    const lv=sb.score>=5?["ok","Bom"]:sb.score>=3?["warn","Razoável"]:["bad","Fraco"];
+    $("bSurf").textContent=mx<0.6?"Hoje não · Not today":S.SURF_SPOTS[sb.k].name;
+    $("bSurfWhy").textContent=size[0];$("bSurfEn").textContent=size[1];
+    const L2=$("bSurfLvl");L2.className="lvl "+lv[0];L2.textContent=mx<0.6?lv[1]:`${sb.x.t} · ${lv[1]}`;
+  }catch(e){}
+}
+sea();
 </script>
 </body>
 </html>
