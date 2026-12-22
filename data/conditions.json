@@ -1,100 +1,43 @@
 {
-  "updated": "2026-12-21T06:48:24+00:00",
-  "source": "Beachcam · Praia Grande",
+  "updated": "2026-12-22T06:48:36+00:00",
+  "source": "surf-forecast.com · Praia Grande",
   "days": [
-    {
-      "date": "2026-12-21",
-      "slots": [
-        {
-          "t": "09:00",
-          "wave": 4.0,
-          "period": 9,
-          "wind": 16,
-          "dir": "NW"
-        },
-        {
-          "t": "12:00",
-          "wave": 3.5,
-          "period": 8,
-          "wind": 18,
-          "dir": "NW"
-        },
-        {
-          "t": "15:00",
-          "wave": 3.1,
-          "period": 7,
-          "wind": 18,
-          "dir": "NW"
-        },
-        {
-          "t": "18:00",
-          "wave": 3.0,
-          "period": 7,
-          "wind": 17,
-          "dir": "NW"
-        },
-        {
-          "t": "21:00",
-          "wave": 2.9,
-          "period": 7,
-          "wind": 14,
-          "dir": "NW"
-        }
-      ],
-      "tides": [
-        {
-          "type": "low",
-          "t": "05:45",
-          "h": -1.0
-        },
-        {
-          "type": "high",
-          "t": "11:59",
-          "h": 1.0
-        },
-        {
-          "type": "low",
-          "t": "18:10",
-          "h": -1.1
-        }
-      ]
-    },
     {
       "date": "2026-12-22",
       "slots": [
         {
           "t": "09:00",
-          "wave": 2.3,
-          "period": 6,
-          "wind": 21,
-          "dir": "NW"
+          "wave": 2.5,
+          "period": 11,
+          "wind": 30,
+          "dir": "NNW"
         },
         {
           "t": "12:00",
-          "wave": 2.1,
-          "period": 6,
-          "wind": 23,
-          "dir": "N"
+          "wave": 2.5,
+          "period": 11,
+          "wind": 30,
+          "dir": "NNW"
         },
         {
           "t": "15:00",
-          "wave": 2.0,
-          "period": 6,
-          "wind": 26,
+          "wave": 2.5,
+          "period": 11,
+          "wind": 40,
           "dir": "N"
         },
         {
           "t": "18:00",
-          "wave": 1.9,
-          "period": 6,
-          "wind": 25,
+          "wave": 2.5,
+          "period": 11,
+          "wind": 40,
           "dir": "N"
         },
         {
           "t": "21:00",
-          "wave": 1.8,
-          "period": 6,
-          "wind": 25,
+          "wave": 2.5,
+          "period": 11,
+          "wind": 40,
           "dir": "N"
         }
       ],
@@ -102,22 +45,84 @@
         {
           "type": "high",
           "t": "00:27",
-          "h": 1.1
+          "h": 2.7
         },
         {
           "type": "low",
           "t": "06:40",
-          "h": -1.2
+          "h": 0.3
         },
         {
           "type": "high",
           "t": "12:54",
-          "h": 1.1
+          "h": 2.7
         },
         {
           "type": "low",
           "t": "19:01",
-          "h": -1.3
+          "h": 0.3
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "slots": [
+        {
+          "t": "09:00",
+          "wave": 2.1,
+          "period": 15,
+          "wind": 20,
+          "dir": "NE"
+        },
+        {
+          "t": "12:00",
+          "wave": 2.1,
+          "period": 14,
+          "wind": 5,
+          "dir": "NE"
+        },
+        {
+          "t": "15:00",
+          "wave": 1.9,
+          "period": 14,
+          "wind": 15,
+          "dir": "NNE"
+        },
+        {
+          "t": "18:00",
+          "wave": 1.7,
+          "period": 13,
+          "wind": 10,
+          "dir": "NE"
+        },
+        {
+          "t": "21:00",
+          "wave": 1.1,
+          "period": 25,
+          "wind": 10,
+          "dir": "ENE"
+        }
+      ],
+      "tides": [
+        {
+          "type": "high",
+          "t": "01:18",
+          "h": 2.9
+        },
+        {
+          "type": "low",
+          "t": "07:33",
+          "h": 0.1
+        },
+        {
+          "type": "high",
+          "t": "13:46",
+          "h": 2.8
+        },
+        {
+          "type": "low",
+          "t": "19:51",
+          "h": 0.2
         }
       ]
     }
